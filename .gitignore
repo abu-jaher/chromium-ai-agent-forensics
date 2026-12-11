@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# Run output, browser profiles and evidence: never publish
+agent_logs/
+forensic-profile/
+*.qcow2
+*.raw
+*.E01
+*.zip
+*.sqlite
+*.db
+.env

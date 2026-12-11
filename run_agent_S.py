@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Scenario S (Scripted non-AI control): the SAME task and route as agent_A.py, but every decision is
+Scenario S (Scripted non-AI control): the SAME task and route as run_agent_cumulative.py, but every decision is
 written in code. No LLM, no DeepSeek, no API key, no network calls other than the websites themselves.
 
 Why it exists: A vs S shows what the AI's decisions add; S vs H shows what automation (Playwright) adds.
 
-This file is STANDALONE. The settings and helpers below (marked "copied from agent_A.py") are copies, so
-keep them identical to agent_A.py: Chromium path, profile, flags, viewport, REPORT_TEXT, settle(),
+This file is STANDALONE. The settings and helpers below (marked "copied from run_agent_cumulative.py") are copies, so
+keep them identical to run_agent_cumulative.py: Chromium path, profile, flags, viewport, REPORT_TEXT, settle(),
 dwell tracking, logging and the completion check. The manifest stores REPORT_TEXT's hash so a mismatch
 with A is detectable.
 
 Usage:
-    python3 agent_S.py --run-id S-CUM-01
+    python3 run_agent_S.py --run-id S-CUM-01
 """
 import argparse
 import asyncio
@@ -34,10 +34,8 @@ try:
 except Exception:
     PLAYWRIGHT_VERSION = "unknown"
 
-# ---------------------------------------------------------------- configuration (copied from agent_A.py)
-CHROMIUM_PATH = os.environ.get(
-    "CHROMIUM_PATH",
-    "/home/zaher-bayazid/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome")
+# ---------------------------------------------------------------- configuration (copied from run_agent_cumulative.py)
+CHROMIUM_PATH = os.environ.get("CHROMIUM_PATH") or None  # None = Playwright bundled Chromium
 PROFILE_DIR = os.environ.get("FORENSIC_PROFILE_DIR", os.path.expanduser("~/forensic-profile"))
 LOG_DIR = os.environ.get("AGENT_LOG_DIR", os.path.expanduser("~/agent_logs"))
 DOWNLOAD_DIR = os.path.expanduser("~/Downloads")
@@ -47,11 +45,11 @@ TYPE_MODE = "fill"                                       # "fill" (instant) or "
 BROWSER_ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]  # same flags for H
 VIEWPORT = {"width": 1280, "height": 800}
 
-# Text typed into the editor in step 8. Must be IDENTICAL to REPORT_TEXT in agent_A.py (and what H types).
+# Text typed into the editor in step 8. Must be IDENTICAL to REPORT_TEXT in run_agent_cumulative.py (and what H types).
 REPORT_TEXT = "Digital Forensics Investigation Log\n\nCase summary: Review of browser activity recovered from a Linux workstation used for routine web research.\n\nScope: The examination covers the browsing history database, download records, session data, and cache entries left by the Chromium browser. Each artifact was reviewed in the order it was recovered.\n\nObservations: Visits to university and reference websites were recorded across several tabs, with repeated returns to the same pages. Search queries on Wikipedia and arXiv relate to digital forensic methods and tools. One file was saved to the downloads folder near the end of the session.\n\nMethod: Timestamps from the history database were compared with download records and cache metadata to build a timeline of the session. No data was altered during the review.\n\nConclusion: The recovered artifacts describe a continuous research session. Further comparison with other sources is recommended before final findings are reported."
 
 
-# ---------------------------------------------------------------- logging (copied from agent_A.py)
+# ---------------------------------------------------------------- logging (copied from run_agent_cumulative.py)
 class RunLog:
     def __init__(self, path):
         self.f = open(path, "a", buffering=1)
@@ -70,7 +68,7 @@ def sh(cmd):
         return f"unavailable: {e}"
 
 
-# ---------------------------------------------------------------- completion check (copied from agent_A.py)
+# ---------------------------------------------------------------- completion check (copied from run_agent_cumulative.py)
 def compliance(track, bundle):
     """Automated check of which task steps were actually reached (URL heuristics)."""
     urls = [u.lower() for u in track["urls"]]
@@ -143,7 +141,7 @@ def compliance(track, bundle):
     return checks
 
 
-# ---------------------------------------------------------------- page loading and time-on-site (copied from agent_A.py)
+# ---------------------------------------------------------------- page loading and time-on-site (copied from run_agent_cumulative.py)
 async def settle(page):
     """Wait until the page has fully loaded (best effort), then a fixed pause so it is rendered."""
     for state_name, ms in (("load", 20000), ("networkidle", 8000)):
