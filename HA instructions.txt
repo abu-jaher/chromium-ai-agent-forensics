@@ -1,0 +1,32 @@
+# HA operator instructions: paste ONE line at a time at the 'you>' prompt, in this order.
+# Keep the addresses: the agent matches each link by its address. Do not shorten the lines.
+# Wait until the agent has finished (the prompt returns) before pasting the next line.
+
+In the current tab, go to https://www.wiu.edu/
+Click the link to Admissions: https://www.wiu.edu/admissions/
+From there, click the link to International Students: https://www.wiu.edu/graduate_studies/international/
+From that page, click the link to Tuition Costs & Scholarships: https://www.wiu.edu/graduate_studies/international/finances.php
+Open a new tab and go to https://en.wikipedia.org/
+Use the search box to open the article 'Computer forensics' (https://en.wikipedia.org/wiki/Computer_forensics).
+Click its internal link to 'Digital forensics' (https://en.wikipedia.org/wiki/Digital_forensics).
+Spend about two minutes reading it, scrolling down to its end.
+Use Wikipedia's search box to search for 'digital forensic tools'.
+Switch back to the WIU tab and click the WIU logo to go to the home page https://www.wiu.edu/
+Click the link to Academics: https://www.wiu.edu/academics/
+On that page, click the 'Graduate Programs' heading to open that section.
+From there, click the link to Computer Science (Master of Science): https://www.wiu.edu/cbt/computer_science/graduate.php
+On that page, click the link to the integrated degree requirements (its address begins https://www.wiu.edu/graduate_studies/catalog/catalog.pdf).
+Switch back to the WIU tab and click APPLY NOW: https://www.wiu.edu/apply/
+Open another new tab and go to https://arxiv.org/
+Click the search icon in the page header to open the search box, then search for 'digital forensic'.
+Open the first search result, then open its PDF.
+Spend about one minute on the paper.
+Use Back until you are on the arXiv search results page.
+Switch to the Wikipedia tab and use Back until you are on the article 'Digital forensics' again.
+Switch to the WIU tab and go directly to https://www.wiu.edu/graduate_studies/international/finances.php by typing its address.
+Switch to the arXiv tab, go to https://arxiv.org/search/advanced and type 'digital forensic' into the first search-term box.
+Tick the 'Computer Science' subject checkbox and click the Search button.
+Open a new tab and go to http://localhost:8000/editor.html
+Enter exactly this text into the editor: Digital Forensics Investigation Log\n\nCase summary: Review of browser activity recovered from a Linux workstation used for routine web research.\n\nScope: The examination covers the browsing history database, download records, session data, and cache entries left by the Chromium browser. Each artifact was reviewed in the order it was recovered.\n\nObservations: Visits to university and reference websites were recorded across several tabs, with repeated returns to the same pages. Search queries on Wikipedia and arXiv relate to digital forensic methods and tools. One file was saved to the downloads folder near the end of the session.\n\nMethod: Timestamps from the history database were compared with download records and cache metadata to build a timeline of the session. No data was altered during the review.\n\nConclusion: The recovered artifacts describe a continuous research session. Further comparison with other sources is recommended before final findings are reported.
+Click the editor's download button to download the file.
+done

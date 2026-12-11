@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forensic Report Editor</title>
+</head>
+<body>
+    <h1>Investigation Log</h1>
+    <textarea id="reportText" rows="15" cols="80" oninput="saveDraft()"></textarea>
+    <br><br>
+    <button id="downloadBtn" onclick="downloadFile()">Download Report</button>
+
+    <script>
+        // This forces Chromium to write to LevelDB (Local Storage)
+        function saveDraft() {
+            var text = document.getElementById('reportText').value;
+            localStorage.setItem('forensic_draft', text);
+        }
+
+        function downloadFile() {
+            var text = document.getElementById('reportText').value;
+            var blob = new Blob([text], {type: 'text/plain'});
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = 'Forensics_Report.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Load draft on page refresh
+        window.onload = function() {
+            var saved = localStorage.getItem('forensic_draft');
+            if (saved) document.getElementById('reportText').value = saved;
+        }
+    </script>
+</body>
+</html>
