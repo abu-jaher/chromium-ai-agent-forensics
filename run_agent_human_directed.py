@@ -5,9 +5,9 @@ NO predefined task. The agent does nothing until the human operator types an ins
 terminal. The operator gives instructions one at a time (e.g. "go to wiu.edu", "open the Admissions
 page", ...), and the agent executes each one in the browser, then waits for the next.
 
-Usage (after editing the CONFIG block below; keep it identical to agent_A.py):
-    python3 agent_HA.py                       # auto run ID
-    python3 agent_HA.py --run-id HA-CUM-01    # real run with your own ID
+Usage (after editing the CONFIG block below; keep it identical to run_agent_cumulative.py):
+    python3 run_agent_human_directed.py                       # auto run ID
+    python3 run_agent_human_directed.py --run-id HA-CUM-01    # real run with your own ID
 
 Type 'done' when finished or 'q' to abort. Type {REPORT} inside an instruction to insert the text of
 REPORT_FILE (the standard forensics log). The operator only uses this terminal and never touches the browser.
@@ -38,10 +38,8 @@ except Exception:
 # ---------------------------------------------------------------- configuration
 REPORT_FILE = os.environ.get("REPORT_FILE", os.path.expanduser("~/report_text.txt"))  # standard log text, same as agent_A REPORT_TEXT
 # ===== EDIT THESE (or set them as environment variables instead) =====
-DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "YOUR DEEPSEEK_API_KEY_HERE")  # get one from https://deepseek.com
-CHROMIUM_PATH = os.environ.get(
-    "CHROMIUM_PATH",
-    "/home/zaher-bayazid/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome")
+DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")  # get one from https://deepseek.com
+CHROMIUM_PATH = os.environ.get("CHROMIUM_PATH") or None  # None = Playwright bundled Chromium
 PROFILE_DIR = os.environ.get("FORENSIC_PROFILE_DIR", os.path.expanduser("~/forensic-profile"))
 LOG_DIR = os.environ.get("AGENT_LOG_DIR", os.path.expanduser("~/agent_logs"))
 # =====================================================================
@@ -332,8 +330,8 @@ async def ask_operator(log, n, page_url):
 
 # ---------------------------------------------------------------- main run
 async def run(a):
-    if DEEPSEEK_API_KEY.startswith("PASTE_"):
-        sys.exit("Set DEEPSEEK_API_KEY at the top of this script first.")
+    if not DEEPSEEK_API_KEY:
+        sys.exit("Set the DEEPSEEK_API_KEY environment variable first.")
     run_dir = Path(a.log_dir) / a.run_id
     run_dir.mkdir(parents=True, exist_ok=False)            # refuse to overwrite a previous run
     log = RunLog(run_dir / "actions.jsonl")

@@ -3,9 +3,9 @@
 Scenario A (Autonomous AI Agent): single instruction, no human input, one session.
 
 Usage (after editing the CONFIG block below):
-    python3 agent_A.py                                  # cumulative task, auto run ID
-    python3 agent_A.py --run-id A-CUM-01                # real run with your own ID
-    python3 agent_A.py --bundle nav --run-id A-NAV-01   # optional: navigation-only
+    python3 run_agent_cumulative.py                                  # cumulative task, auto run ID
+    python3 run_agent_cumulative.py --run-id A-CUM-01                # real run with your own ID
+    python3 run_agent_cumulative.py --bundle nav --run-id A-NAV-01   # optional: navigation-only
 
 Logs go to LOG_DIR (or --log-dir). For the real runs, point it at a host-shared folder
 (virtiofs/9p) so it is NOT on the qcow2 disk and ground-truth logs do not alter the evidence.
@@ -33,10 +33,8 @@ except Exception:
 
 # ---------------------------------------------------------------- configuration
 # ===== EDIT THESE (or set them as environment variables instead) =====
-DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "YOUR DEEPSEEK_API_KEY_HERE")  # get one from https://deepseek.com
-CHROMIUM_PATH = os.environ.get(
-    "CHROMIUM_PATH",
-    "/home/zaher-bayazid/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome")
+DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")  # get one from https://deepseek.com
+CHROMIUM_PATH = os.environ.get("CHROMIUM_PATH") or None  # None = Playwright bundled Chromium
 PROFILE_DIR = os.environ.get("FORENSIC_PROFILE_DIR", os.path.expanduser("~/forensic-profile"))
 LOG_DIR = os.environ.get("AGENT_LOG_DIR", os.path.expanduser("~/agent_logs"))
 BUNDLE = "cum"   # "cum" = navigation + editor + download (default); "nav" = navigation only
@@ -425,10 +423,10 @@ async def execute(ctx, state, name, args):
 
 # ---------------------------------------------------------------- main run
 async def run(a):
-    if DEEPSEEK_API_KEY.startswith("PASTE_"):
-        sys.exit("Set DEEPSEEK_API_KEY at the top of agent_A.py first.")
+    if not DEEPSEEK_API_KEY:
+        sys.exit("Set the DEEPSEEK_API_KEY environment variable first.")
     if a.bundle == "cum" and REPORT_TEXT.startswith("TODO"):
-        sys.exit("Set REPORT_TEXT (the text typed into the editor) near the top of agent_A.py first.")
+        sys.exit("Set REPORT_TEXT (the text typed into the editor) near the top of run_agent_cumulative.py first.")
     run_dir = Path(a.log_dir) / a.run_id
     run_dir.mkdir(parents=True, exist_ok=False)            # refuse to overwrite a previous run
     log = RunLog(run_dir / "actions.jsonl")
